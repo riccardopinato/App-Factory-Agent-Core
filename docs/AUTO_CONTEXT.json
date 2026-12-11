@@ -10,17 +10,17 @@
     },
     {
       "branch": "main",
-      "commit_date": "2026-12-10T16:15:53Z",
+      "commit_date": "2026-12-11T14:16:53Z",
       "purpose": "QA e affidabilità agentica",
       "repository": "riccardopinato/AppLab",
-      "sha": "9d2f9e83ec660fd521d7d87c340447b0062e2cc6"
+      "sha": "a94c7299335121881871322ed5566bf2e891a862"
     },
     {
       "branch": "main",
-      "commit_date": "2026-12-10T16:47:40Z",
+      "commit_date": "2026-12-11T14:10:16Z",
       "purpose": "Idee e capability",
       "repository": "riccardopinato/Idee-app-Archivi-riferimenti",
-      "sha": "54b0e524c2b71e65389cc0f559bd85552ce0259d"
+      "sha": "d242babfa3fc3b54162a7b78674c4a8dae8b7a77"
     }
   ]
 }
