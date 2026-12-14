@@ -10,10 +10,10 @@
     },
     {
       "branch": "main",
-      "commit_date": "2026-12-12T15:10:19Z",
+      "commit_date": "2026-12-14T15:31:01Z",
       "purpose": "QA e affidabilità agentica",
       "repository": "riccardopinato/AppLab",
-      "sha": "99a10fe05164a6c97c2e9b4f72ae10f445aeb94b"
+      "sha": "422f70976c2003467feabbef8797ec5e44014e12"
     },
     {
       "branch": "main",
