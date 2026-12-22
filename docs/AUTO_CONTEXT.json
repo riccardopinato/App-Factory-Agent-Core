@@ -1,4 +1,26 @@
 {
   "schema": 1,
-  "sources": []
+  "sources": [
+    {
+      "branch": "main",
+      "commit_date": "2026-12-15T09:39:43Z",
+      "purpose": "Governance Master e Golden",
+      "repository": "riccardopinato/App-Factory-Core",
+      "sha": "d6b081c3ba374a580bd25248e6e9efe72f5a318f"
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-12-14T15:31:01Z",
+      "purpose": "QA e affidabilità agentica",
+      "repository": "riccardopinato/AppLab",
+      "sha": "422f70976c2003467feabbef8797ec5e44014e12"
+    },
+    {
+      "branch": "main",
+      "commit_date": "2026-12-15T09:42:03Z",
+      "purpose": "Idee e capability",
+      "repository": "riccardopinato/Idee-app-Archivi-riferimenti",
+      "sha": "93fccb1f28bb5c21d3589749406b04707ec598c0"
+    }
+  ]
 }
