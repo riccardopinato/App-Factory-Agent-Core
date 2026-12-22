@@ -35,36 +35,48 @@ def retry_policy(status: int | None, attempt: int, retry_after: int | None = Non
 
 
 def reconcile(*, source_sha: str, base_sha: str, branch_exists: bool,
-              snapshot_changed: bool, open_pr: bool, can_push: bool,
-              can_create_pr: bool, branch_conflict: bool = False,
-              read_ok: bool = True, event: str = "schedule") -> dict[str, Any]:
-    """Plan one bounded reconciliation; NEVER claim PR creation without a receipt.
+              base_snapshot_changed: bool, bot_update_required: bool,
+              open_pr: bool, can_push: bool, can_create_pr: bool,
+              branch_conflict: bool = False, read_ok: bool = True,
+              event: str = "schedule") -> dict[str, Any]:
+    """Plan a single action from independently observed base and bot state.
 
-    A branch may have been pushed before PR create failed. A later run can recover
-    and request PR creation without changing the snapshot (idempotent).
+    base_snapshot_changed compares desired metadata to the pinned default tree.
+    bot_update_required tracks whether the reconciled bot head needs a push
+    (including an absent branch or base merge), not upstream SHA inequality.
+    Callers must re-observe refs/PR after any push; no plan is a receipt.
     """
+    def plan(state: str, action: str = "NONE") -> dict[str, Any]:
+        return {"state": state, "action": action, "verified": False}
     if not (is_sha(source_sha) and is_sha(base_sha)):
-        return {"state": "BLOCKED_BAD_SHA", "action": "NONE", "verified": False}
-    if event not in SAFE_EVENTS:
-        return {"state": "BLOCKED_UNSUPPORTED_EVENT", "action": "NONE", "verified": False}
+        return plan("BLOCKED_BAD_SHA")
+    if not isinstance(event, str) or event not in SAFE_EVENTS:
+        return plan("BLOCKED_UNSUPPORTED_EVENT")
+    if not all(type(flag) is bool for flag in (
+        branch_exists, base_snapshot_changed, bot_update_required,
+        open_pr, can_push, can_create_pr, read_ok, branch_conflict,
+    )):
+        return plan("BLOCKED_INCONSISTENT_OBSERVATION")
     if not read_ok:
-        return {"state": "BLOCKED_SOURCE_READ", "action": "NONE", "verified": False}
+        return plan("BLOCKED_SOURCE_READ")
     if branch_conflict:
-        return {"state": "BLOCKED_BRANCH_CONFLICT", "action": "NONE", "verified": False}
-    if not can_push and (snapshot_changed or (branch_exists and source_sha != base_sha)):
-        return {"state": "BLOCKED_PUSH_PERMISSION", "action": "NONE", "verified": False}
-    if not snapshot_changed and not branch_exists:
-        return {"state": "NO_OP", "action": "NONE", "verified": False}
+        return plan("BLOCKED_BRANCH_CONFLICT")
+    if open_pr and not branch_exists:
+        return plan("BLOCKED_INCONSISTENT_OBSERVATION")
+    if not base_snapshot_changed:
+        return plan("BLOCKED_STALE_PR" if open_pr else "NO_OP")
+    if not branch_exists and not bot_update_required:
+        return plan("BLOCKED_INCONSISTENT_OBSERVATION")
+    if bot_update_required:
+        if not can_push:
+            return plan("BLOCKED_PUSH_PERMISSION")
+        return plan("PR_UPDATE_PENDING" if open_pr else "BOT_UPDATE_PENDING",
+                    "UPDATE_BOT_BRANCH")
     if open_pr:
-        if not snapshot_changed and source_sha == base_sha:
-            return {"state": "PR_EXISTS_UNCHANGED", "action": "NONE", "verified": False}
-        return {"state": "PR_UPDATE_PENDING", "action": "UPDATE_BOT_BRANCH", "verified": False}
+        return plan("PR_EXISTS_UNCHANGED")
     if not can_create_pr:
-        return {"state": "BLOCKED_PR_PERMISSION", "action": "PRESERVE_BOT_BRANCH", "verified": False}
-    if not branch_exists or snapshot_changed or source_sha != base_sha:
-        return {"state": "PR_CREATION_PENDING", "action": "CREATE_BOT_PR", "verified": False}
-    return {"state": "NO_OP", "action": "NONE", "verified": False}
-
+        return plan("BLOCKED_PR_PERMISSION", "PRESERVE_BOT_BRANCH")
+    return plan("PR_CREATION_PENDING", "CREATE_BOT_PR")
 
 def semantic_review(source_sha: str, changed_paths: Iterable[str],
                     evidence_refs: Iterable[str] = ()) -> dict[str, Any]:

@@ -49,10 +49,10 @@ def report_text(payload):
     ])
     return "\n".join(lines)
 
-def get_json(url):
+def get_json(url, *, authenticated=True):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "AppFactory-Context-Sync/1.0"}
     token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if token:
+    if authenticated and token:
         headers["Authorization"] = "Bearer " + token
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as response:
@@ -63,8 +63,15 @@ def build_state(config):
     for item in config["repositories"]:
         repo = item["full_name"]
         metadata = get_json("https://api.github.com/repos/" + repo)
+        # A token may read private repositories even though this snapshot is public.
+        # Fail closed before fetching their commits or writing any output.
+        if metadata.get("private") is not False or metadata.get("visibility") != "public":
+            raise ValueError("Source visibility is not verified public")
         branch = metadata["default_branch"]
-        commit = get_json("https://api.github.com/repos/" + repo + "/commits/" + branch)
+        # If visibility changes after the metadata check, the anonymous commit
+        # read fails closed instead of using the workflow token for private data.
+        commit = get_json("https://api.github.com/repos/" + repo + "/commits/" + branch,
+                          authenticated=False)
         sha = commit["sha"]
         date = commit["commit"]["committer"]["date"]
         if len(sha) != 40 or not all(c in "0123456789abcdef" for c in sha):
