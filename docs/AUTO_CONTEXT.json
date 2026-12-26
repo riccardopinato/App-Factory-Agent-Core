@@ -3,10 +3,10 @@
   "sources": [
     {
       "branch": "main",
-      "commit_date": "2026-12-25T03:28:43Z",
+      "commit_date": "2026-12-26T09:41:06Z",
       "purpose": "Governance Master e Golden",
       "repository": "riccardopinato/App-Factory-Core",
-      "sha": "4b50878de664a05540b10be2290159d791129f3b"
+      "sha": "dbace365d12d14be880b5c526bf2b8728e133dac"
     },
     {
       "branch": "main",
@@ -17,10 +17,10 @@
     },
     {
       "branch": "main",
-      "commit_date": "2026-12-22T11:14:59Z",
+      "commit_date": "2026-12-26T11:15:51Z",
       "purpose": "Idee e capability",
       "repository": "riccardopinato/Idee-app-Archivi-riferimenti",
-      "sha": "d60c2e37b051bbb0846f0e438d937ff99a850de1"
+      "sha": "d3e76605668fd794039906a50c1e97d719fe5ff9"
     }
   ]
 }
