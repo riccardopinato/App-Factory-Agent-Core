@@ -3,10 +3,10 @@
   "sources": [
     {
       "branch": "main",
-      "commit_date": "2026-12-27T11:43:49Z",
+      "commit_date": "2026-12-28T12:55:18Z",
       "purpose": "Governance Master e Golden",
       "repository": "riccardopinato/App-Factory-Core",
-      "sha": "64082c5f838c803d9a4f7e36944470a82291bd9f"
+      "sha": "e265ec96f3702f2637ad684ca440802febb8dad0"
     },
     {
       "branch": "main",
