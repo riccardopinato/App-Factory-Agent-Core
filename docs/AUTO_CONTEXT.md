@@ -4,7 +4,7 @@
 
 | Repository | Utilizzo | Branch | SHA | Data commit (UTC) |
 |---|---|---|---|---|
-| [riccardopinato/App-Factory-Core](https://github.com/riccardopinato/App-Factory-Core) | Governance Master e Golden | `main` | [`e265ec96f370`](https://github.com/riccardopinato/App-Factory-Core/commit/e265ec96f3702f2637ad684ca440802febb8dad0) | 2026-12-28T12:55:18Z |
+| [riccardopinato/App-Factory-Core](https://github.com/riccardopinato/App-Factory-Core) | Governance Master e Golden | `main` | [`ea0af1621b23`](https://github.com/riccardopinato/App-Factory-Core/commit/ea0af1621b230b801ada595c1345acdc2ade2a81) | 2026-12-28T20:00:23Z |
 | [riccardopinato/AppLab](https://github.com/riccardopinato/AppLab) | QA e affidabilità agentica | `main` | [`422f70976c20`](https://github.com/riccardopinato/AppLab/commit/422f70976c2003467feabbef8797ec5e44014e12) | 2026-12-14T15:31:01Z |
 | [riccardopinato/Idee-app-Archivi-riferimenti](https://github.com/riccardopinato/Idee-app-Archivi-riferimenti) | Idee e capability | `main` | [`2166f37b9788`](https://github.com/riccardopinato/Idee-app-Archivi-riferimenti/commit/2166f37b978866c9facf7d7482e08af1d947ebc2) | 2026-12-26T14:57:32Z |
 
